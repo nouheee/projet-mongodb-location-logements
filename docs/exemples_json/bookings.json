@@ -1,0 +1,24 @@
+{
+  "_id": {
+    "$oid": "6b27ed4f357821ba95d885c2"
+  },
+  "logement_id": {
+    "$oid": "6b27ed4f357821ba95d85e6e"
+  },
+  "voyageur_id": {
+    "$oid": "6b27ed4f357821ba95d843c5"
+  },
+  "logement": {
+    "titre": "Villa calme - Rennes",
+    "ville": "Rennes"
+  },
+  "date_arrivee": {
+    "$date": "2026-02-06T00:00:00Z"
+  },
+  "date_depart": {
+    "$date": "2026-02-11T00:00:00Z"
+  },
+  "nombre_voyageurs": 1,
+  "prix_total": 1400,
+  "statut": "confirmee"
+}

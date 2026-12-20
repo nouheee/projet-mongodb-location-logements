@@ -1,0 +1,19 @@
+{
+  "_id": {
+    "$oid": "6b27ed50357821ba95d94a86"
+  },
+  "logement_id": {
+    "$oid": "6b27ed4f357821ba95d85e6e"
+  },
+  "reservation_id": {
+    "$oid": "6b27ed4f357821ba95d885c2"
+  },
+  "voyageur_id": {
+    "$oid": "6b27ed4f357821ba95d843c5"
+  },
+  "note": 2,
+  "commentaire": "Propre et bien equipe.",
+  "date_avis": {
+    "$date": "2026-02-12T00:00:00Z"
+  }
+}

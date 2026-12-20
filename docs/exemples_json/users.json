@@ -1,0 +1,16 @@
+{
+  "_id": {
+    "$oid": "6b27ed4f357821ba95d850e4"
+  },
+  "nom": "Lefevre",
+  "prenom": "Ines",
+  "email": "ines.lefevre16551@example.com",
+  "telephone": "0616110351",
+  "roles": [
+    "traveler",
+    "host"
+  ],
+  "date_inscription": {
+    "$date": "2025-02-24T00:00:00Z"
+  }
+}

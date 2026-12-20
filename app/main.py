@@ -4,6 +4,7 @@ from app.database import client, db
 from app.routes.listings import router as listings_router
 from app.routes.listing_details import router as details_router
 from app.routes.bookings import router as bookings_router
+from app.routes.gestion_logements import router as gestion_router
 
 app = FastAPI(
     title="Location de logements",
@@ -14,6 +15,8 @@ app = FastAPI(
 app.include_router(listings_router) 
 app.include_router(details_router)
 app.include_router(bookings_router)
+app.include_router(gestion_router)
+
 
 @app.get("/")
 def accueil():

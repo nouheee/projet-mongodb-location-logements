@@ -16,4 +16,4 @@ if not MONGO_URI:
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
 
 # Sélectionner la base de données
-db = client["location_logements"]
+db = client[os.getenv("DB_NAME", "location_logements")]

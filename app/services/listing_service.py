@@ -18,7 +18,7 @@ def rechercher_logements(
 ):
     # 1. Construire les critères de recherche
     filtres = {
-        "ville": {"$regex": ville, "$options": "i"},
+        "ville": ville,
         "capacite": {"$gte": nombre_voyageurs},
         "statut": "actif"
     }
@@ -37,23 +37,21 @@ def rechercher_logements(
     # 5. Récupérer les logements correspondants,
     # triés par prix croissant
     logements = list(
-        listings_collection.find(filtres)
+        listings_collection.find(filtres, {"derniers_avis": 0})
         .sort("prix_par_nuit", 1)
     )
 
     # 6. Éliminer les logements déjà réservés
-    resultats = []
+    ids_logements = [logement["_id"] for logement in logements]
+    ids_reserves = bookings_collection.distinct("logement_id", {
+        "logement_id": {"$in": ids_logements},
+        "statut": "confirmee",
+        "date_arrivee": {"$lt": date_depart},
+        "date_depart": {"$gt": date_arrivee}
+    })
+    ids_reserves = set(ids_reserves)
 
-    for logement in logements:
-        reservation_existante = bookings_collection.find_one({
-            "logement_id": logement["_id"],
-            "statut": "confirmee",
-            "date_arrivee": {"$lt": date_depart},
-            "date_depart": {"$gt": date_arrivee}
-        })
-
-        if reservation_existante is None:
-            resultats.append(logement)
+    resultats = [l for l in logements if l["_id"] not in ids_reserves]
 
     # 7. Compter le nombre total de résultats disponibles
     nombre_total = len(resultats)
